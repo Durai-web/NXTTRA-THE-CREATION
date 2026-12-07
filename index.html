@@ -25,7 +25,7 @@ a{color:inherit}
 :focus-visible{outline:2px solid var(--gold2);outline-offset:3px;border-radius:6px}
 #bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block;background:#000000}
 main,footer{position:relative;z-index:1}
-.wrap{width:min(1280px,100% - 2.5rem);margin-inline:auto}
+.wrap{width:100%;max-width:1280px;padding-inline:clamp(16px,4vw,32px);margin-inline:auto}
 section{padding:clamp(70px,10vw,120px) 0}
 .eyebrow{color:var(--gold);letter-spacing:.22em;text-transform:uppercase;font-size:.75rem;font-weight:600;margin-bottom:1rem}
 .sec-head{max-width:640px;margin-bottom:2.8rem}
@@ -56,12 +56,12 @@ body.motion-paused .headline-gradient,body.motion-paused .bars i,body.motion-pau
 /* ===== Brand intro ===== */
 #intro{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:#000000;perspective:900px;animation:introOut .5s 8s forwards}
 @keyframes introOut{to{opacity:0;visibility:hidden}}
-#intro-brand{display:inline-flex;align-items:center;gap:.61em;font:700 clamp(1.9rem,8vw,6.4rem) var(--head);will-change:transform}
+#intro-brand{max-width:calc(100vw - 2rem);display:inline-flex;align-items:center;gap:.61em;font:700 clamp(1.9rem,8vw,6.4rem) var(--head);will-change:transform}
 .ib-name{display:block;letter-spacing:.14em}
 .ib-sub{display:block;font:500 .539em var(--body);letter-spacing:.3em;color:var(--muted)}
 
 .logo{transition:opacity .35s}body.intro-on .logo{opacity:0}
-/* ===== Card spotlight sheen ===== */<label>Project details (Optional)<textarea id="f-msg" rows="4" placeholder="What would you like to build or improve? (Optional)"></textarea></label>
+/* ===== Card spotlight sheen ===== */
 .tilt{position:relative}
 .tilt::before{content:'';position:absolute;inset:0;border-radius:inherit;padding:1px;background:radial-gradient(220px circle at var(--mx,50%) var(--my,50%),rgba(243,229,171,.95),transparent 70%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .3s;pointer-events:none}
 .tilt::after{content:'';position:absolute;inset:0;border-radius:inherit;background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),rgba(243,229,171,.10),transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none}
@@ -76,7 +76,7 @@ h1,h2,h3{color:#FAF8F5;text-shadow:0 2px 14px rgba(0,0,0,.95)}
 .btn,.menu a.btn-gold{min-height:48px}
 input,select{min-height:48px}
 .hero-grid>div,.about-grid>*,.contact-grid>*{min-width:0}
-@media (max-width:767px){section{padding:56px 0}.wrap{width:calc(100% - 2rem)}}
+@media (max-width:767px){section{padding:56px 0}}
 
 /* ===== Portfolio brand intro: letter-by-letter reveal with gold glint ===== */
 .ch{display:inline-block;background:linear-gradient(110deg,#8a6d1f 0%,#D4AF37 30%,#FFF3C4 50%,#D4AF37 70%,#8a6d1f 100%);background-size:300% 100%;background-position:50% 0;-webkit-background-clip:text;background-clip:text;color:transparent;animation:glint 1.2s ease-in-out var(--d,1s) 1}
@@ -95,6 +95,30 @@ input,select{min-height:48px}
 .flare{position:absolute;inset:-60%;border-radius:50%;pointer-events:none;opacity:0;background:radial-gradient(circle,rgba(255,244,205,.95) 0%,rgba(212,175,55,.4) 30%,transparent 65%)}
 @media (hover:hover) and (pointer:fine){.logo .emblem{transition:transform .35s,filter .35s}.logo:hover .emblem{transform:perspective(300px) rotateY(18deg) rotateX(-8deg) scale(1.06);filter:drop-shadow(0 0 8px rgba(212,175,55,.6))}}
 @media (max-width:767px){input,select,textarea{font-size:16px}}
+
+a,button,input,select,textarea{touch-action:manipulation}
+
+/* 4-stage hide removed for 1st file opening */
+html,body{width:100%;max-width:100%;overflow-x:hidden;position:relative}
+.cards>*,.pillars>*,.info>*{min-width:0}
+.row-i>span:last-child{min-width:0;overflow-wrap:anywhere}
+
+/* ===== Portfolio ===== */
+.pf-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:1.4rem}
+.pf-grid>*,.pf-card>*{min-width:0}
+.pf-card{padding:1.8rem;display:flex;flex-direction:column;gap:1rem}
+.pf-feature{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:1.6rem;align-items:center}
+.pf-vis{border:1px solid var(--line);border-radius:16px;background:radial-gradient(circle at 50% 40%,rgba(212,175,55,.12),transparent 70%),#050506;padding:1rem;display:grid;place-items:center;min-height:200px}
+.pf-vis svg{width:100%;max-width:260px;height:auto}
+.pf-body{display:grid;gap:.8rem;align-content:center}
+.pf-badge{display:inline-flex;align-items:center;gap:.45rem;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.pf-badge::before{content:'';width:7px;height:7px;border-radius:50%;background:#2ee66b;animation:pulse 1.8s infinite}
+.pf-tags{display:flex;flex-wrap:wrap;gap:.4rem}.pf-tags span{padding:.25rem .7rem;border:1px solid var(--line);border-radius:999px;font-size:.78rem;color:var(--gold2)}
+.pf-card h3{font-size:clamp(1.5rem,3vw,1.9rem)}.pf-card p{color:var(--muted)}
+.pf-actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.2rem}
+.pf-next{justify-content:center}
+@media (max-width:960px){.pf-grid,.pf-feature{grid-template-columns:1fr}}
+@media (min-width:821px) and (max-width:1100px){.menu a{padding:.5rem .7rem}}
 
 /* buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;padding:.9rem 1.7rem;border-radius:999px;font:600 .95rem var(--body);text-decoration:none;cursor:pointer;border:1px solid var(--gold);transition:transform .2s,box-shadow .2s,background .2s}
@@ -184,7 +208,9 @@ footer{border-top:1px solid var(--line);background:rgba(0,0,0,.9);padding:2rem 0
 .foot nav{display:flex;gap:1.3rem;flex-wrap:wrap}
 .foot a{text-decoration:none}.foot a:hover{color:var(--gold2)}
 
-.wa{position:fixed;z-index:30;right:max(1.1rem,env(safe-area-inset-right,0px));bottom:max(1.1rem,env(safe-area-inset-bottom,0px));display:flex;gap:.6rem;align-items:center;padding:.85rem 1.2rem;border-radius:999px;background:#1fa855;color:#fff;font-weight:600;text-decoration:none;box-shadow:0 10px 26px rgba(31,168,85,.4);transition:transform .2s}
+.wa{position:fixed;z-index:40;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));max-width:calc(100vw - 32px);display:flex;align-items:center;justify-content:center;gap:.6rem;padding:12px 20px;border-radius:999px;background:#1fa855;color:#fff;font-weight:600;text-decoration:none;box-shadow:0 10px 26px rgba(31,168,85,.4);transition:transform .2s}
+.wa svg{width:22px;height:22px;flex:none}
+@media (max-width:639px){.wa{width:52px;height:52px;padding:0;border-radius:50%}.wa span{display:none}}
 .wa:hover{transform:scale(1.05)}
 
 .rv{opacity:0;transform:translateY(28px)}
@@ -194,14 +220,14 @@ footer{border-top:1px solid var(--line);background:rgba(0,0,0,.9);padding:2rem 0
   .hero-grid,.about-grid,.contact-grid{grid-template-columns:1fr}
   .cards{grid-template-columns:repeat(2,1fr)}
   }
-@media (max-width:820px){
+@media (max-width:980px){
   .burger{display:flex}
   .menu{position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;padding:.8rem 1.25rem 1.2rem;background:rgba(0,0,0,.96);border-bottom:1px solid var(--line);display:none}
   .menu.open{display:flex}.menu a{padding:.85rem 1rem}
 }
 @media (max-width:620px){
   .cards,.two{grid-template-columns:1fr}
-  .wa span{display:none}.wa{padding:.95rem}
+  
   .stats{gap:1.5rem}
 }
 @media (prefers-reduced-motion:reduce){
@@ -212,13 +238,12 @@ footer{border-top:1px solid var(--line);background:rgba(0,0,0,.9);padding:2rem 0
 <body>
 <canvas id="bg" aria-hidden="true"></canvas>
 <div id="intro" aria-hidden="true"><div id="intro-brand"><span class="emblem emblem-i" data-emblem="intro"><span class="flare"></span></span><span class="ib-text"><span class="ib-name">NXTTRA</span><span class="ib-sub">THE CREATION</span></span></div></div>
-
 <header id="hdr">
   <div class="wrap nav">
     <a class="logo" href="#home" aria-label="NXTTRA THE CREATION home"><i class="emblem" data-emblem="nav"></i><span>NXTTRA<small>THE CREATION</small></span></a>
     <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
     <ul class="menu" id="menu">
-      <li><a href="#home">Home</a></li><li><a href="#about">About Us</a></li><li><a href="#services">Services</a></li><li><a href="#contact">Contact Us</a></li>
+      <li><a href="#home">Home</a></li><li><a href="#about">About Us</a></li><li><a href="#services">Services</a></li><li><a href="#portfolio">Portfolio</a></li><li><a href="#contact">Contact Us</a></li>
       <li><a class="btn btn-gold" href="#contact">Start your project</a></li>
     </ul>
   </div>
@@ -268,6 +293,29 @@ footer{border-top:1px solid var(--line);background:rgba(0,0,0,.9);padding:2rem 0
   </div>
 </section>
 
+<section id="portfolio">
+  <div class="wrap">
+    <div class="sec-head rv"><p class="eyebrow">Portfolio</p><h2>Work we have built</h2><p>A selection of our work.</p></div>
+    <div class="pf-grid">
+      <article class="glass tilt pf-card pf-feature rv">
+        <div class="pf-vis" aria-hidden="true"><svg viewBox="0 0 200 140" fill="none" stroke="#D4AF37" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M30 110a70 70 0 0 1 140 0" stroke-opacity=".45"/><path d="M30 110a70 70 0 0 1 98-64" stroke="#F3E5AB"/><path d="M100 110L136 66" stroke="#F3E5AB" stroke-width="3"/><circle cx="100" cy="110" r="7" fill="#0a0a0c"/><path d="M36 92l8 3M50 66l7 6M76 46l4 8M100 40v9M124 46l-4 8M150 66l-7 6M164 92l-8 3" stroke-opacity=".7"/><text x="30" y="132" fill="#F3E5AB" stroke="none" font-size="12" font-family="Manrope,sans-serif">E</text><text x="164" y="132" fill="#F3E5AB" stroke="none" font-size="12" font-family="Manrope,sans-serif">F</text></svg></div>
+        <div class="pf-body">
+          <span class="pf-badge">Live app</span>
+          <h3>Fuel Tracker</h3>
+          <p>A live app built by NXTTRA THE CREATION.</p>
+          <div class="pf-tags"><span>Mobile & Web Apps</span></div>
+          <div class="pf-actions" id="pf-actions"></div>
+        </div>
+      </article>
+      <article class="glass tilt pf-card pf-next rv">
+        <h3>Your project could be next</h3>
+        <p>Tell us what you want to build.</p>
+        <div class="pf-actions"><a class="btn btn-line" href="#contact" data-service="Not sure yet">Start your project</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
 <section id="contact">
   <div class="wrap">
     <div class="sec-head rv"><p class="eyebrow">Contact Us</p><h2>Tell us about your project</h2><p>Share a few details and we will reply within one working day with ideas and a quote.</p></div>
@@ -279,9 +327,9 @@ footer{border-top:1px solid var(--line);background:rgba(0,0,0,.9);padding:2rem 0
           <label>Phone or email<input id="f-contact" autocomplete="tel" placeholder="How can we reach you?" required></label>
         </div>
         <label>Service<select id="f-service"></select></label>
-        <label>Project details (Optional)<textarea id="f-msg" rows="4" placeholder="What would you like to build or improve? (Optional)"></textarea></label>
+        <label>Project details (Optional)<textarea id="f-msg" rows="4" placeholder="What would you like to build or improve?"></textarea></label>
         <div class="err" id="err" role="alert"></div>
-        <button class="btn btn-gold" type="submit">Send enquiry</button>
+<button class="btn btn-gold" type="submit">Send enquiry</button>
         <div class="ok" id="ok" role="status"><strong>Thank you, <span id="ok-name"></span>.</strong><p>Your enquiry is noted. This site has no server, so tap below to send these details to us on WhatsApp and we will reply within one working day.</p><a class="btn btn-gold" id="ok-wa" target="_blank" rel="noopener" href="https://wa.me/918610938407">Send on WhatsApp</a></div>
       </form>
     </div>
@@ -290,7 +338,7 @@ footer{border-top:1px solid var(--line);background:rgba(0,0,0,.9);padding:2rem 0
 </main>
 
 <footer><div class="wrap foot"><span>© NXTTRA THE CREATION. All rights reserved.</span>
-<nav aria-label="Footer"><a href="#home">Home</a><a href="#about">About Us</a><a href="#services">Services</a><a href="#contact">Contact Us</a></nav></div></footer>
+<nav aria-label="Footer"><a href="#home">Home</a><a href="#about">About Us</a><a href="#services">Services</a><a href="#portfolio">Portfolio</a><a href="#contact">Contact Us</a></nav></div></footer>
 
 <a class="wa" href="https://wa.me/918610938407?text=Hello%20NXTTRA%20THE%20CREATION%2C%20I%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span>WhatsApp</span></a>
 
@@ -298,6 +346,8 @@ footer{border-top:1px solid var(--line);background:rgba(0,0,0,.9);padding:2rem 0
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script>
+// Paste the live Fuel Tracker link here (https://...). While empty, the portfolio card shows no "Open live app" button.
+const FUEL_TRACKER_URL="https://dharansapsap-eng.github.io/fuel-tracker/";
 const PHONE="918610938407", reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const ic={
  web:'<path d="M3 5h18v14H3zM3 9h18"/>',app:'<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
@@ -327,11 +377,11 @@ document.getElementById('cards').innerHTML=services.map(Card).join('');
 </script>
 <script>
 document.getElementById('pillars').innerHTML=pillars.map(Pillar).join('');
+(function(){const box=document.getElementById('pf-actions');
+  if(/^https?:\/\//.test(FUEL_TRACKER_URL)){const a=document.createElement('a');a.className='btn btn-gold';a.href=FUEL_TRACKER_URL;a.target='_blank';a.rel='noopener noreferrer';a.textContent='Open live app';box.appendChild(a)}})();
 document.getElementById('info').innerHTML=
  Row('wa','WhatsApp','+91 86109 38407','https://wa.me/'+PHONE,true)+Row('phone','Call us','+91 86109 38407','tel:+'+PHONE)+
  Row('pin','Location','Salem, Tamil Nadu, India')+Row('clock','Working hours','Mon to Sat, 9:30 am to 6:30 pm');
-document.getElementById('f-service').innerHTML='<option>Not sure yet</option>'+services.map(s=>`<option>${s.t}</option>`).join('');
-
 </script>
 <script>
 const emblem=u=>`<svg viewBox="0 0 100 100" aria-hidden="true" style="overflow:visible"><defs><linearGradient id="gA${u}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F3E5AB"/><stop offset=".5" stop-color="#D4AF37"/><stop offset="1" stop-color="#8a6d1f"/></linearGradient><radialGradient id="gR${u}"><stop offset="0" stop-color="#D4AF37" stop-opacity=".35"/><stop offset="1" stop-color="#D4AF37" stop-opacity="0"/></radialGradient></defs><circle cx="50" cy="50" r="58" fill="url(#gR${u})"/><polygon points="50,4 90,27 90,73 50,96 10,73 10,27" fill="#0a0a0c" stroke="url(#gA${u})" stroke-width="3.5" stroke-linejoin="round"/><polygon points="50,12 83,31 83,69 50,88 17,69 17,31" fill="none" stroke="#D4AF37" stroke-opacity=".45" stroke-width="1.2"/><polygon points="50,4 90,27 50,50" fill="#F3E5AB" fill-opacity=".18"/><polygon points="50,96 10,73 50,50" fill="#000" fill-opacity=".35"/><path d="M33.5 73.5V29.5H42L60 56V29.5H68.5V73.5H60L42 47V73.5Z" fill="#5a430f"/><path d="M32 72V28H40.5L58.5 54.5V28H67V72H58.5L40.5 45.5V72Z" fill="url(#gA${u})"/></svg>`;
@@ -349,12 +399,12 @@ document.querySelectorAll('[data-emblem]').forEach(e=>e.insertAdjacentHTML('afte
   tl.fromTo('.emblem-i',{rotationY:-180,rotationX:30,scale:.2,opacity:0,transformPerspective:800,transformOrigin:'50% 50%'},{rotationY:0,rotationX:0,scale:1,opacity:1,duration:1.4,ease:'back.out(1.3)'})
     .fromTo('.flare',{scale:.2,opacity:0},{scale:1.4,opacity:.95,duration:.45,ease:'power2.out'},'-=.5')
     .to('.flare',{opacity:0,duration:.7,ease:'power2.in'})
-    .fromTo('.ch',{y:70,rotationX:-110,scale:.4,opacity:0,transformPerspective:700,transformOrigin:'50% 100%'},{y:0,rotationX:0,scale:1,opacity:1,duration:1.1,stagger:.045,ease:'back.out(1.5)'},.3)
+    .fromTo('.ch',{y:70,rotationX:-110,scale:.4,opacity:0,transformPerspective:700,transformOrigin:'50% 100%'},{y:0,rotationX:0,scale:1,opacity:1,duration:1.8,stagger:.045,ease:'back.out(1.5)'},.3)
     .to({},{duration:1.1})
     .add(()=>{
       const a=brand.getBoundingClientRect(),b=logoEl.getBoundingClientRect();
-      gsap.to(brand,{x:(b.left+b.width/2)-(a.left+a.width/2),y:(b.top+b.height/2)-(a.top+a.height/2),scale:b.width/a.width,duration:1.1,ease:'power3.inOut'});
-      gsap.to(intro,{backgroundColor:'rgba(0,0,0,0)',duration:1,delay:.2});
+      gsap.to(brand,{x:(b.left+b.width/2)-(a.left+a.width/2),y:(b.top+b.height/2)-(a.top+a.height/2),scale:b.width/a.width,duration:1.8,ease:'power3.inOut'});
+      gsap.to(intro,{backgroundColor:'rgba(0,0,0,0)',duration:1,delay:.3});
     })
     .to({},{duration:1.1})
     .add(()=>document.body.classList.remove('intro-on'))
@@ -376,34 +426,26 @@ const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.
 document.querySelectorAll('main section').forEach(s=>spy.observe(s));
 
 // Service pre-select
-document.getElementById('cards').addEventListener('click',e=>{const a=e.target.closest('[data-service]');if(a){document.getElementById('f-service').value=a.dataset.service;setTimeout(()=>document.getElementById('f-name').focus({preventScroll:true}),700)}});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-service]');if(a){document.getElementById('f-service').value=a.dataset.service;setTimeout(()=>document.getElementById('f-name').focus({preventScroll:true}),700)}});
 
-// Form: step-by-step validation, live error clearing, then WhatsApp handoff
+// Contact form: service select, validation (project details optional), confirmation, WhatsApp handoff
 (function(){
   const $=id=>document.getElementById(id),form=$('form'),err=$('err'),ok=$('ok');
+  $('f-service').innerHTML='<option>Not sure yet</option>'+services.map(s=>'<option>'+s.t+'</option>').join('');
   const clear=()=>{err.textContent='';ok.style.display='none'};
   ['f-name','f-contact','f-service','f-msg'].forEach(id=>{$(id).addEventListener('input',clear);$(id).addEventListener('change',clear)});
   form.addEventListener('submit',e=>{
     e.preventDefault();
-    const name=$('f-name').value.trim(),c=$('f-contact').value.trim(),svc=$('f-service').value.trim(),msg=$('f-msg').value.trim();
-    const fail=(m,id)=>{err.textContent=m;ok.style.display='none';$(id).focus()};
+    const name=$('f-name').value.trim(),c=$('f-contact').value.trim(),svc=$('f-service').value.trim(),m=$('f-msg').value.trim();
+    const fail=(t,id)=>{err.textContent=t;ok.style.display='none';$(id).focus()};
     if(name.length<2)return fail('Please enter your name.','f-name');
     const digits=c.replace(/\D/g,'').length;
     const phoneOk=/^\+?[\d\s\-()]{7,20}$/.test(c)&&digits>=7&&digits<=15,mailOk=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(c);
     if(!phoneOk&&!mailOk)return fail('Please enter a valid phone number or email address.','f-contact');
     err.textContent='';
-     const url = 'https://wa.me/918610938407?text=' + encodeURIComponent(
-  'Hello NXTTRA THE CREATION,\n' +
-  'Name: ' + name + '\n' +
-  'Contact: ' + c + '\n' +
-  'Service: ' + svc +
-  (msg ? '\nProject Details: ' + msg : '')
-);
-
-window.location.href = url;
-    $('ok-name').textContent=name;$('ok-wa').href=url;ok.style.display='block';
-    ok.scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest'});
-    window.open(url,'_blank','noopener,noreferrer');   // inside the submit handler so browsers don't block it
+    const text='Hello NXTTRA THE CREATION,\nName: '+name+'\nContact: '+c+'\nService: '+svc+'\nDetails: '+(m||'Not specified');
+    $('ok-name').textContent=name;$('ok-wa').href='https://wa.me/918610938407?text='+encodeURIComponent(text);   // #ok-wa tap launches the direct WhatsApp chat
+    ok.style.display='block';ok.scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest'});
   });
 })();
 
@@ -523,7 +565,7 @@ setTimeout(()=>document.querySelectorAll('.rv').forEach(n=>{if(getComputedStyle(
   const useST=!!(window.gsap&&window.ScrollTrigger);
   if(useST){gsap.registerPlugin(ScrollTrigger);
     ScrollTrigger.create({trigger:document.body,start:'top top',end:'bottom bottom',scrub:true,onUpdate:q=>{sTarget=q.progress}});
-    const S={home:{x:3.6,y:0,z:-6,s:1.35,ry:-.3,rx:.1,cz:9},about:{x:3.8,y:.2,z:-8,s:1.45,ry:-.9,rx:.25,cz:7},services:{x:0,y:.2,z:-12,s:1.7,ry:.4,rx:-.15,cz:5},contact:{x:-3.8,y:-.2,z:-9,s:1.4,ry:1.4,rx:.2,cz:3.5}};
+    const S={home:{x:3.6,y:0,z:-6,s:1.35,ry:-.3,rx:.1,cz:9},about:{x:3.8,y:.2,z:-8,s:1.45,ry:-.9,rx:.25,cz:7},services:{x:0,y:.2,z:-12,s:1.7,ry:.4,rx:-.15,cz:5},portfolio:{x:3.6,y:.1,z:-10,s:1.5,ry:.9,rx:.1,cz:4.2},contact:{x:-3.8,y:-.2,z:-9,s:1.4,ry:1.4,rx:.2,cz:3.5}};
     Object.keys(S).forEach(k=>ScrollTrigger.create({trigger:'#'+k,start:'top 55%',end:'bottom 55%',onToggle:q=>{if(q.isActive)gsap.to(st,{...S[k],duration:2,ease:'power3.inOut',overwrite:true})}}))}
   const clock=new THREE.Clock();let T=0;
   function frame(){
@@ -533,7 +575,7 @@ setTimeout(()=>document.querySelectorAll('.rv').forEach(n=>{if(getComputedStyle(
     // the Earth stays permanently visible, rotating in deep space
     earth.position.set(narrow?0:st.x*ax+mx*.4,(narrow?2+st.y*.3:st.y-my*.3)+Math.sin(t*.35)*.2,narrow?st.z-3:st.z);
     updateOrbit(t,dt);
-    earth.scale.setScalar((narrow?.7:1)*st.s);
+   earth.scale.setScalar((narrow?.7:1)*st.s);
     earth.rotation.x=st.rx+my*.15;earth.rotation.y=st.ry+mx*.3;
     globe.rotation.y=t*.12;spin.rotation.y=t*.7;pin.scale.setScalar(.35*(1+.35*Math.sin(t*3)));
     cam.position.set(mx*1.0,-my*.7,st.cz-sp*.6);cam.lookAt(0,0,-20);
@@ -546,6 +588,24 @@ setTimeout(()=>document.querySelectorAll('.rv').forEach(n=>{if(getComputedStyle(
   }
   frame();
   if(reduce)addEventListener('scroll',frame,{passive:true});
+})();
+</script>
+<script>
+/* ===== Direct WhatsApp handoff (whatsapp://send, WhatsApp Web fallback after 900ms) ===== */
+(function(){
+  const PH='918610938407',GREET='Hello NXTTRA THE CREATION, I would like to discuss a project.';
+  // Opens the WhatsApp app conversation directly; falls back to WhatsApp Web if nothing took over after 900ms
+  function openWA(text){
+    const t=encodeURIComponent(text||GREET),app='whatsapp://send?phone='+PH+'&text='+t,web='https://web.whatsapp.com/send?phone='+PH+'&text='+t;
+    let left=false;const gone=()=>{left=true},vis=()=>{if(document.hidden)left=true};
+    document.addEventListener('visibilitychange',vis);addEventListener('pagehide',gone);addEventListener('blur',gone);
+    location.href=app;
+    setTimeout(()=>{document.removeEventListener('visibilitychange',vis);removeEventListener('pagehide',gone);removeEventListener('blur',gone);
+      if(!document.hidden&&!left)window.open(web,'_blank','noopener,noreferrer')},900);
+  }
+  window.nxOpenWA=openWA;
+  document.addEventListener('click',e=>{const a=e.target.closest('a[href^="https://wa.me/'+PH+'"]');if(!a)return;e.preventDefault();let t=null;try{t=new URL(a.href).searchParams.get('text')}catch(_){}openWA(t)});
+
 })();
 </script>
 </body>
