@@ -98,26 +98,30 @@ input,select{min-height:48px}
 
 a,button,input,select,textarea{touch-action:manipulation}
 
-/* 4-stage hide removed for 1st file opening */
+/* ===== viewport lock ===== */
 html,body{width:100%;max-width:100%;overflow-x:hidden;position:relative}
 .cards>*,.pillars>*,.info>*{min-width:0}
 .row-i>span:last-child{min-width:0;overflow-wrap:anywhere}
 
-/* ===== Portfolio ===== */
-.pf-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:1.4rem}
-.pf-grid>*,.pf-card>*{min-width:0}
-.pf-card{padding:1.8rem;display:flex;flex-direction:column;gap:1rem}
-.pf-feature{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:1.6rem;align-items:center}
-.pf-vis{border:1px solid var(--line);border-radius:16px;background:radial-gradient(circle at 50% 40%,rgba(212,175,55,.12),transparent 70%),#050506;padding:1rem;display:grid;place-items:center;min-height:200px}
-.pf-vis svg{width:100%;max-width:260px;height:auto}
-.pf-body{display:grid;gap:.8rem;align-content:center}
+/* ===== Our Work ===== */
+.pf-card{padding:clamp(1.2rem,3vw,2rem);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(1.2rem,3vw,2.4rem);align-items:center}
+.pf-card>*{min-width:0}
+.pf-devices{position:relative;padding:6% 6% 10%;border-radius:18px;border:1px solid var(--line);background:radial-gradient(circle at 50% 40%,rgba(212,175,55,.12),transparent 70%),#050506}
+.dv-laptop{width:86%;margin:0 auto}
+.dv-ls{aspect-ratio:16/10;border:6px solid #17171a;border-bottom-width:8px;border-radius:12px 12px 4px 4px;background:#08080a;box-shadow:0 0 0 1px rgba(212,175,55,.6);overflow:hidden;display:grid;place-items:center}
+.dv-lb{height:9px;width:106%;margin:0 -3%;border-radius:0 0 12px 12px;background:linear-gradient(#cdb460,#7a6420)}
+.dv-phone{position:absolute;right:5%;bottom:5%;width:24%;aspect-ratio:9/18.5;border:5px solid #17171a;border-radius:18px;background:#08080a;box-shadow:0 0 0 1px rgba(212,175,55,.7),0 14px 30px rgba(0,0,0,.7);overflow:hidden;display:grid;place-items:center}
+.dv-phone::before{content:'';position:absolute;top:4px;left:50%;width:34%;height:5px;transform:translateX(-50%);border-radius:4px;background:#17171a;z-index:1}
+.dv-ls svg,.dv-phone svg{width:70%;height:auto}
+.dv-ls img,.dv-phone img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.pf-body{display:grid;gap:.9rem;align-content:center}
 .pf-badge{display:inline-flex;align-items:center;gap:.45rem;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:600}
 .pf-badge::before{content:'';width:7px;height:7px;border-radius:50%;background:#2ee66b;animation:pulse 1.8s infinite}
 .pf-tags{display:flex;flex-wrap:wrap;gap:.4rem}.pf-tags span{padding:.25rem .7rem;border:1px solid var(--line);border-radius:999px;font-size:.78rem;color:var(--gold2)}
-.pf-card h3{font-size:clamp(1.5rem,3vw,1.9rem)}.pf-card p{color:var(--muted)}
-.pf-actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.2rem}
-.pf-next{justify-content:center}
-@media (max-width:960px){.pf-grid,.pf-feature{grid-template-columns:1fr}}
+.pf-card h3{font-size:clamp(1.8rem,4vw,2.6rem)}
+.pf-card p{color:var(--muted)}
+.pf-actions{display:flex;flex-wrap:wrap;gap:.6rem}
+@media (max-width:860px){.pf-card{grid-template-columns:1fr}}
 @media (min-width:821px) and (max-width:1100px){.menu a{padding:.5rem .7rem}}
 
 /* buttons */
@@ -237,13 +241,14 @@ footer{border-top:1px solid var(--line);background:rgba(0,0,0,.9);padding:2rem 0
 </head>
 <body>
 <canvas id="bg" aria-hidden="true"></canvas>
-<div id="intro" aria-hidden="true"><div id="intro-brand"><span class="emblem emblem-i" data-emblem="intro"><span class="flare"></span></span><span class="ib-text"><span class="ib-name">NXTTRA</span><span class="ib-sub">THE CREATION</span></span></div></div>
+<div id="intro" aria-hidden="true"><div id="intro-brand"><span class="emblem emblem-i"><span class="flare"></span></span><span class="ib-text"><span class="ib-name">NXTTRA</span><span class="ib-sub">THE CREATION</span></span></div></div>
+
 <header id="hdr">
   <div class="wrap nav">
     <a class="logo" href="#home" aria-label="NXTTRA THE CREATION home"><i class="emblem" data-emblem="nav"></i><span>NXTTRA<small>THE CREATION</small></span></a>
     <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
     <ul class="menu" id="menu">
-      <li><a href="#home">Home</a></li><li><a href="#about">About Us</a></li><li><a href="#services">Services</a></li><li><a href="#portfolio">Portfolio</a></li><li><a href="#contact">Contact Us</a></li>
+      <li><a href="#home">Home</a></li><li><a href="#about">About Us</a></li><li><a href="#services">Services</a></li><li><a href="#portfolio">Our Work</a></li><li><a href="#contact">Contact Us</a></li>
       <li><a class="btn btn-gold" href="#contact">Start your project</a></li>
     </ul>
   </div>
@@ -259,16 +264,16 @@ footer{border-top:1px solid var(--line);background:rgba(0,0,0,.9);padding:2rem 0
       <p class="sub rv">NXTTRA THE CREATION designs websites, builds apps and runs marketing for small and mid-sized businesses, with clear pricing and on-time delivery.</p>
       <div class="cta rv"><a class="btn btn-gold" href="#contact">Start your project</a><a class="btn btn-line" href="#services">See our services</a></div>
       <div class="stats rv">
-        <div><b>50+</b><span>projects delivered</span></div>
-        <div><b>5 yrs</b><span>of experience</span></div>
-        <div><b>98%</b><span>client satisfaction</span></div>
+        <div><b>10+</b><span>projects delivered</span></div>
+        <div><b>2.5 yrs</b><span>of experience</span></div>
+       <div><b>100%</b><span>Custom Built</span></div>
       </div>
     </div>
     <div class="glass tilt dash rv">
-      <div class="live">Live performance</div>
+      <div class="live">BUILD STANDARDS</div>
       <div class="bars" aria-hidden="true"><i style="height:35%"></i><i style="height:50%"></i><i style="height:42%"></i><i style="height:66%"></i><i style="height:58%"></i><i style="height:80%"></i><i style="height:100%"></i></div>
-      <div class="metric"><small>Website visitors this month</small><strong>24,860</strong></div>
-      <div class="metric"><small>New enquiries</small><strong>+38%</strong></div>
+      <div class="metric"><small>Mobile responsiveness</small><strong>100%</strong></div>
+      <div class="metric"><small>Delivery schedule: On-Time</small><strong>100%</strong></div>
       <div class="metric"><small>Page load time</small><strong>1.2s</strong></div>
     </div>
   </div>
@@ -295,24 +300,20 @@ footer{border-top:1px solid var(--line);background:rgba(0,0,0,.9);padding:2rem 0
 
 <section id="portfolio">
   <div class="wrap">
-    <div class="sec-head rv"><p class="eyebrow">Portfolio</p><h2>Work we have built</h2><p>A selection of our work.</p></div>
-    <div class="pf-grid">
-      <article class="glass tilt pf-card pf-feature rv">
-        <div class="pf-vis" aria-hidden="true"><svg viewBox="0 0 200 140" fill="none" stroke="#D4AF37" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M30 110a70 70 0 0 1 140 0" stroke-opacity=".45"/><path d="M30 110a70 70 0 0 1 98-64" stroke="#F3E5AB"/><path d="M100 110L136 66" stroke="#F3E5AB" stroke-width="3"/><circle cx="100" cy="110" r="7" fill="#0a0a0c"/><path d="M36 92l8 3M50 66l7 6M76 46l4 8M100 40v9M124 46l-4 8M150 66l-7 6M164 92l-8 3" stroke-opacity=".7"/><text x="30" y="132" fill="#F3E5AB" stroke="none" font-size="12" font-family="Manrope,sans-serif">E</text><text x="164" y="132" fill="#F3E5AB" stroke="none" font-size="12" font-family="Manrope,sans-serif">F</text></svg></div>
-        <div class="pf-body">
-          <span class="pf-badge">Live app</span>
-          <h3>Fuel Tracker</h3>
-          <p>A live app built by NXTTRA THE CREATION.</p>
-          <div class="pf-tags"><span>Mobile & Web Apps</span></div>
-          <div class="pf-actions" id="pf-actions"></div>
-        </div>
-      </article>
-      <article class="glass tilt pf-card pf-next rv">
-        <h3>Your project could be next</h3>
-        <p>Tell us what you want to build.</p>
-        <div class="pf-actions"><a class="btn btn-line" href="#contact" data-service="Not sure yet">Start your project</a></div>
-      </article>
-    </div>
+    <div class="sec-head rv"><p class="eyebrow">Our Work</p><h2>See our live work in action</h2><p>Open our live Fuel Tracker app directly to experience our design, speed, and attention to detail.</p></div>
+    <article class="glass tilt pf-card rv">
+      <div class="pf-devices" aria-hidden="true">
+        <div class="dv-laptop"><div class="dv-ls" id="shot-l"></div><div class="dv-lb"></div></div>
+        <div class="dv-phone" id="shot-p"></div>
+      </div>
+      <div class="pf-body">
+        <span class="pf-badge">Live app</span>
+        <h3>Fuel Tracker</h3>
+        <p>A live app built by NXTTRA THE CREATION.</p>
+        <div class="pf-tags"><span>Mobile &amp; Web Apps</span></div>
+        <div class="pf-actions" id="pf-actions"></div>
+      </div>
+    </article>
   </div>
 </section>
 
@@ -338,7 +339,7 @@ footer{border-top:1px solid var(--line);background:rgba(0,0,0,.9);padding:2rem 0
 </main>
 
 <footer><div class="wrap foot"><span>© NXTTRA THE CREATION. All rights reserved.</span>
-<nav aria-label="Footer"><a href="#home">Home</a><a href="#about">About Us</a><a href="#services">Services</a><a href="#portfolio">Portfolio</a><a href="#contact">Contact Us</a></nav></div></footer>
+<nav aria-label="Footer"><a href="#home">Home</a><a href="#about">About Us</a><a href="#services">Services</a><a href="#portfolio">Our Work</a><a href="#contact">Contact Us</a></nav></div></footer>
 
 <a class="wa" href="https://wa.me/918610938407?text=Hello%20NXTTRA%20THE%20CREATION%2C%20I%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span>WhatsApp</span></a>
 
@@ -347,7 +348,9 @@ footer{border-top:1px solid var(--line);background:rgba(0,0,0,.9);padding:2rem 0
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script>
 // Paste the live Fuel Tracker link here (https://...). While empty, the portfolio card shows no "Open live app" button.
-const FUEL_TRACKER_URL="https://dharansapsap-eng.github.io/fuel-tracker/";
+const FUEL_TRACKER_URL="https://durai-web.github.io/";
+// Fuel Tracker screenshots: paste an embedded image (data:image/...) for each frame. Empty = gold gauge artwork.
+const FUEL_SHOTS={laptop:"",phone:""};
 const PHONE="918610938407", reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const ic={
  web:'<path d="M3 5h18v14H3zM3 9h18"/>',app:'<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
@@ -378,40 +381,92 @@ document.getElementById('cards').innerHTML=services.map(Card).join('');
 <script>
 document.getElementById('pillars').innerHTML=pillars.map(Pillar).join('');
 (function(){const box=document.getElementById('pf-actions');
-  if(/^https?:\/\//.test(FUEL_TRACKER_URL)){const a=document.createElement('a');a.className='btn btn-gold';a.href=FUEL_TRACKER_URL;a.target='_blank';a.rel='noopener noreferrer';a.textContent='Open live app';box.appendChild(a)}})();
+  if(/^https?:\/\//.test(FUEL_TRACKER_URL)){const a=document.createElement('a');a.className='btn btn-gold';a.href=FUEL_TRACKER_URL;a.target='_blank';a.rel='noopener noreferrer';a.textContent='Open live app';box.appendChild(a)}
+  })();
+(function(){const G='<svg viewBox="0 0 200 140" fill="none" stroke="#D4AF37" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M30 110a70 70 0 0 1 140 0" stroke-opacity=".45"/><path d="M30 110a70 70 0 0 1 98-64" stroke="#F3E5AB"/><path d="M100 110L136 66" stroke="#F3E5AB" stroke-width="4"/><circle cx="100" cy="110" r="7" fill="#0a0a0c"/></svg>';
+  [['shot-l',FUEL_SHOTS.laptop],['shot-p',FUEL_SHOTS.phone]].forEach(([id,src])=>{const el=document.getElementById(id);
+    if(/^data:image\//.test(src)){const i=document.createElement('img');i.src=src;i.alt='Fuel Tracker screenshot';i.loading='lazy';el.appendChild(i)}else el.innerHTML=G})})();
 document.getElementById('info').innerHTML=
  Row('wa','WhatsApp','+91 86109 38407','https://wa.me/'+PHONE,true)+Row('phone','Call us','+91 86109 38407','tel:+'+PHONE)+
  Row('pin','Location','Salem, Tamil Nadu, India')+Row('clock','Working hours','Mon to Sat, 9:30 am to 6:30 pm');
+
+
 </script>
 <script>
 const emblem=u=>`<svg viewBox="0 0 100 100" aria-hidden="true" style="overflow:visible"><defs><linearGradient id="gA${u}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F3E5AB"/><stop offset=".5" stop-color="#D4AF37"/><stop offset="1" stop-color="#8a6d1f"/></linearGradient><radialGradient id="gR${u}"><stop offset="0" stop-color="#D4AF37" stop-opacity=".35"/><stop offset="1" stop-color="#D4AF37" stop-opacity="0"/></radialGradient></defs><circle cx="50" cy="50" r="58" fill="url(#gR${u})"/><polygon points="50,4 90,27 90,73 50,96 10,73 10,27" fill="#0a0a0c" stroke="url(#gA${u})" stroke-width="3.5" stroke-linejoin="round"/><polygon points="50,12 83,31 83,69 50,88 17,69 17,31" fill="none" stroke="#D4AF37" stroke-opacity=".45" stroke-width="1.2"/><polygon points="50,4 90,27 50,50" fill="#F3E5AB" fill-opacity=".18"/><polygon points="50,96 10,73 50,50" fill="#000" fill-opacity=".35"/><path d="M33.5 73.5V29.5H42L60 56V29.5H68.5V73.5H60L42 47V73.5Z" fill="#5a430f"/><path d="M32 72V28H40.5L58.5 54.5V28H67V72H58.5L40.5 45.5V72Z" fill="url(#gA${u})"/></svg>`;
 document.querySelectorAll('[data-emblem]').forEach(e=>e.insertAdjacentHTML('afterbegin',emblem(e.dataset.emblem)));
-// Brand intro: 3D gold N crest + letter-by-letter title, then flight into the nav logo
+// Brand intro: original first-program 3D gold N crest + letter reveal + gold shine + nav docking
 (function(){
   const intro=document.getElementById('intro');
   if(!intro)return;
-  if(reduce||!window.gsap){intro.remove();return}
+  if(reduce||!window.gsap){
+    intro.remove();
+    document.body.classList.remove('intro-on');
+    window.__introDelay=0;
+    return;
+  }
   document.body.classList.add('intro-on');
-  window.__introDelay=4.1;
-  const brand=document.getElementById('intro-brand'),logoEl=document.querySelector('.logo');
-  document.querySelectorAll('.ib-name,.ib-sub').forEach(el=>{const txt=el.textContent;el.innerHTML='';[...txt].forEach((c,i)=>{const sp=document.createElement('span');sp.className='ch';sp.textContent=c===' '?'\u00a0':c;sp.style.setProperty('--d',(i*.05+.9)+'s');el.appendChild(sp)})});
+  window.__introDelay=3.35;
+
+  const brand=document.getElementById('intro-brand');
+  const logoEl=document.querySelector('.logo');
+  const ie=brand.querySelector('.emblem-i');
+
+  // Keep the second program's existing emblem artwork; only animate its reveal.
+  ie.insertAdjacentHTML('afterbegin',emblem('intro'));
+
+  // Same letter-by-letter reveal and gold glint treatment as the first program.
+  document.querySelectorAll('.ib-name,.ib-sub').forEach(el=>{
+    const txt=el.textContent;
+    el.innerHTML='';
+    [...txt].forEach((c,i)=>{
+      const sp=document.createElement('span');
+      sp.className='ch';
+      sp.textContent=c===' '?'\u00a0':c;
+      sp.style.setProperty('--d',(i*.05+.9)+'s');
+      el.appendChild(sp);
+    });
+  });
+
   const tl=gsap.timeline();
-  tl.fromTo('.emblem-i',{rotationY:-180,rotationX:30,scale:.2,opacity:0,transformPerspective:800,transformOrigin:'50% 50%'},{rotationY:0,rotationX:0,scale:1,opacity:1,duration:1.4,ease:'back.out(1.3)'})
-    .fromTo('.flare',{scale:.2,opacity:0},{scale:1.4,opacity:.95,duration:.45,ease:'power2.out'},'-=.5')
-    .to('.flare',{opacity:0,duration:.7,ease:'power2.in'})
-    .fromTo('.ch',{y:70,rotationX:-110,scale:.4,opacity:0,transformPerspective:700,transformOrigin:'50% 100%'},{y:0,rotationX:0,scale:1,opacity:1,duration:1.8,stagger:.045,ease:'back.out(1.5)'},.3)
-    .to({},{duration:1.1})
+  tl.fromTo(ie,
+      {rotationY:-180,rotationX:30,scale:.2,opacity:0,transformPerspective:800,transformOrigin:'50% 50%'},
+      {rotationY:0,rotationX:0,scale:1,opacity:1,duration:.85,ease:'back.out(1.3)'},0)
+    .fromTo('.flare',
+      {scale:.2,opacity:0},
+      {scale:1.4,opacity:.95,duration:.35,ease:'power2.out'},.55)
+    .to('.flare',{opacity:0,duration:.45,ease:'power2.in'},.9)
+    .fromTo('.ch',
+      {y:60,rotationX:-110,scale:.4,opacity:0,transformPerspective:700,transformOrigin:'50% 100%'},
+      {y:0,rotationX:0,scale:1,opacity:1,duration:.95,stagger:.035,ease:'back.out(1.5)'},.2)
     .add(()=>{
       const a=brand.getBoundingClientRect(),b=logoEl.getBoundingClientRect();
-      gsap.to(brand,{x:(b.left+b.width/2)-(a.left+a.width/2),y:(b.top+b.height/2)-(a.top+a.height/2),scale:b.width/a.width,duration:1.8,ease:'power3.inOut'});
-      gsap.to(intro,{backgroundColor:'rgba(0,0,0,0)',duration:1,delay:.3});
-    })
-    .to({},{duration:1.1})
-    .add(()=>document.body.classList.remove('intro-on'))
-    .to(intro,{opacity:0,duration:.35,onComplete:()=>{intro.remove();window.__introDelay=0}});
-  // reveal only now: crest SVG injected, letters split into .ch spans, GSAP frame 1 already applied
-  brand.style.visibility='visible';brand.style.opacity='1';
-  document.querySelectorAll('.emblem-i,.ib-name,.ib-sub').forEach(el=>{el.style.visibility='visible';if(!el.classList.contains('emblem-i'))el.style.opacity='1'});
+      gsap.to(brand,{
+        x:(b.left+b.width/2)-(a.left+a.width/2),
+        y:(b.top+b.height/2)-(a.top+a.height/2),
+        scale:b.width/a.width,
+        duration:.9,
+        ease:'power3.inOut'
+      });
+      gsap.to(intro,{backgroundColor:'rgba(0,0,0,0)',duration:.6,delay:.2});
+    },1.8)
+    .add(()=>document.body.classList.remove('intro-on'),3.0)
+    .to(intro,{
+      opacity:0,
+      duration:.35,
+      onComplete:()=>{
+        intro.remove();
+        window.__introDelay=0;
+      }
+    },3.0);
+
+  // Reveal the logo elements only after their animation targets are prepared.
+  brand.style.visibility='visible';
+  brand.style.opacity='1';
+  document.querySelectorAll('.emblem-i,.ib-name,.ib-sub').forEach(el=>{
+    el.style.visibility='visible';
+    if(!el.classList.contains('emblem-i'))el.style.opacity='1';
+  });
 })();
 
 // Menu
@@ -575,7 +630,7 @@ setTimeout(()=>document.querySelectorAll('.rv').forEach(n=>{if(getComputedStyle(
     // the Earth stays permanently visible, rotating in deep space
     earth.position.set(narrow?0:st.x*ax+mx*.4,(narrow?2+st.y*.3:st.y-my*.3)+Math.sin(t*.35)*.2,narrow?st.z-3:st.z);
     updateOrbit(t,dt);
-   earth.scale.setScalar((narrow?.7:1)*st.s);
+    earth.scale.setScalar((narrow?.7:1)*st.s*(window.__em?window.__em.s:1));
     earth.rotation.x=st.rx+my*.15;earth.rotation.y=st.ry+mx*.3;
     globe.rotation.y=t*.12;spin.rotation.y=t*.7;pin.scale.setScalar(.35*(1+.35*Math.sin(t*3)));
     cam.position.set(mx*1.0,-my*.7,st.cz-sp*.6);cam.lookAt(0,0,-20);
