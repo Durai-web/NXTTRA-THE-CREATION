@@ -563,7 +563,7 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!reduce){
 // Reveals with GSAP ScrollTrigger (falls back to visible content)
 if(window.gsap&&window.ScrollTrigger&&!reduce){
   gsap.registerPlugin(ScrollTrigger);
-  ScrollTrigger.batch('.rv',{start:'top 88%',once:true,onEnter:b=>gsap.to(b,{opacity:1,y:0,duration:.9,ease:'power3.out',stagger:.1,delay:window.__introDelay||0)0.75,overwrite:true,onComplete:()=>b.forEach(n=>n.classList.add('in'))})});
+  ScrollTrigger.batch('.rv',{start:'top 88%',once:true,onEnter:b=>gsap.to(b,{opacity:1,y:0,duration:.9,ease:'power3.out',stagger:.1,delay:(window.__introDelay||0)*0.75,overwrite:true,onComplete:()=>b.forEach(n=>n.classList.add('in'))})});
 }else document.querySelectorAll('.rv').forEach(n=>n.classList.add('in'));
 // safety: never leave content hidden
 setTimeout(()=>document.querySelectorAll('.rv').forEach(n=>{if(getComputedStyle(n).opacity==='0'&&n.getBoundingClientRect().top<innerHeight)n.classList.add('in')}),6500);
